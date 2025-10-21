@@ -31,16 +31,10 @@ function draw() {
   requestAnimationFrame(draw);
 }
 draw();
+// Một số trình duyệt chặn autoplay, đoạn sau đảm bảo nhạc phát khi người dùng chạm vào trang
 const music = document.getElementById('bgMusic');
-const toggleBtn = document.getElementById('toggleMusic');
-let playing = false;
-toggleBtn.addEventListener('click', () => {
-  if (!playing) {
-    music.play();
-    toggleBtn.textContent = "🔇 Tắt nhạc";
-  } else {
-    music.pause();
-    toggleBtn.textContent = "🎵 Bật nhạc";
+document.addEventListener('click', () => {
+  if (music.paused) {
+    music.play().catch(err => console.log('Trình duyệt chặn tự phát nhạc:', err));
   }
-  playing = !playing;
 });
